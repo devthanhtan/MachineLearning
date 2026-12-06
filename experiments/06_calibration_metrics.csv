@@ -1,0 +1,13 @@
+model,method,macro_f1,log_loss,brier
+LogReg,uncalibrated,0.9207,0.2782,0.1362
+LogReg,sigmoid,0.91,0.3446,0.167
+LogReg,isotonic,0.9044,0.3687,0.1639
+SVM_RBF,uncalibrated,0.914,0.2664,0.1323
+SVM_RBF,sigmoid,0.9072,0.373,0.1672
+SVM_RBF,isotonic,0.9111,0.3495,0.1462
+XGBoost,uncalibrated,0.913,0.2822,0.1373
+XGBoost,sigmoid,0.8978,0.3455,0.1544
+XGBoost,isotonic,0.9007,0.3377,0.1492
+LightGBM,uncalibrated,0.9091,0.2964,0.1399
+LightGBM,sigmoid,0.9108,0.3418,0.1593
+LightGBM,isotonic,0.9056,0.376,0.1589

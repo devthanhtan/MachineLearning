@@ -1,0 +1,7 @@
+architecture,type,val_f1_mean,val_f1_std,stress_f1_mean,shortcut_drop,acc_mean,log_loss_mean,brier_score,f1_cloudy,f1_foggy,f1_rainy,f1_shine,f1_sunrise
+Baseline_LogReg_Single,Single (#1 GĐ5),0.9205,0.015,0.9188,0.0018,0.9232,0.2782,0.1362,0.8995,0.8989,0.9255,0.9111,0.9686
+Cascade_Refiner_foggy_rainy,2-Layer Cascade,0.9176,0.0149,0.9189,-0.0013,0.9205,0.2502,0.1237,0.8862,0.8994,0.9227,0.9105,0.9703
+Stacking_2Layer_Diverse4,2-Layer Stacking (Algo),0.9169,0.0215,0.9181,-0.0012,0.9196,0.2632,0.1221,0.8894,0.8946,0.9182,0.9115,0.972
+WeightedVoting_Top4,Voting (OOF-Weighted),0.9168,0.0124,0.9188,-0.002,0.9196,0.2505,0.1238,0.8862,0.8974,0.9203,0.9105,0.9703
+SoftVoting_Top4,Voting (Equal),0.915,0.0145,0.9196,-0.0046,0.9178,0.2538,0.1243,0.8889,0.8889,0.9186,0.9138,0.9667
+MultiView_2Layer_Stacking,2-Layer Multi-View,0.9128,0.0133,0.915,-0.0021,0.9151,0.2672,0.1302,0.8972,0.8908,0.8964,0.9126,0.9681

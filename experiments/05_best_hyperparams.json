@@ -1,0 +1,49 @@
+{
+  "LogReg": {
+    "C": 0.009377893994014378
+  },
+  "SVM_RBF": {
+    "C": 16.487310539741546,
+    "gamma": 0.001
+  },
+  "kNN": {
+    "n_neighbors": 5,
+    "metric": "manhattan",
+    "weights": "uniform"
+  },
+  "GaussianNB": {
+    "var_smoothing": 1.0403002134459746e-09
+  },
+  "RandomForest": {
+    "n_estimators": 350,
+    "max_depth": null,
+    "min_samples_leaf": 2,
+    "max_features": 0.15
+  },
+  "ExtraTrees": {
+    "n_estimators": 350,
+    "max_depth": 12,
+    "min_samples_leaf": 1,
+    "max_features": "sqrt"
+  },
+  "LightGBM": {
+    "n_estimators": 270,
+    "learning_rate": 0.07007466248204797,
+    "num_leaves": 27,
+    "min_child_samples": 36,
+    "subsample": 0.8413508679149111,
+    "colsample_bytree": 0.41022924341425027,
+    "reg_alpha": 0.14838560303808598,
+    "reg_lambda": 0.15690964991103962
+  },
+  "XGBoost": {
+    "n_estimators": 200,
+    "learning_rate": 0.1358198535217987,
+    "max_depth": 6,
+    "min_child_weight": 6.387926357773329,
+    "subsample": 0.7046065241548528,
+    "colsample_bytree": 0.38579698618491143,
+    "reg_alpha": 0.0016400214911202306,
+    "reg_lambda": 5.3994844097874335
+  }
+}

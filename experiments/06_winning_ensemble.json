@@ -1,0 +1,22 @@
+{
+  "top4_models": [
+    "LogReg",
+    "SVM_RBF",
+    "XGBoost",
+    "LightGBM"
+  ],
+  "avg_weighted_voting_weights": {
+    "LogReg": 0.0323,
+    "SVM_RBF": 0.4675,
+    "XGBoost": 0.0,
+    "LightGBM": 0.5002
+  },
+  "top_confused_pair": [
+    "foggy",
+    "rainy"
+  ],
+  "top_confused_pair_errors": 21,
+  "winner_architecture": "Baseline_LogReg_Single",
+  "winner_val_f1": 0.9205,
+  "winner_log_loss": 0.2782
+}

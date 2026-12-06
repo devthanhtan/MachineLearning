@@ -1,0 +1,86 @@
+{
+  "total_images": 1530,
+  "main_images": 1500,
+  "alien_test_images": 30,
+  "corrupt_count": 0,
+  "corrupt_files": [],
+  "color_modes_main": {
+    "RGB": 1494,
+    "L": 2,
+    "RGBA": 2,
+    "P": 2
+  },
+  "color_modes_alien": {
+    "RGB": 28,
+    "RGBA": 2
+  },
+  "extensions_main": {
+    ".jpg": 1466,
+    ".jpeg": 33,
+    ".png": 1
+  },
+  "extensions_alien": {
+    ".jpg": 27,
+    ".png": 2,
+    ".jpeg": 1
+  },
+  "resolution_stats_main": {
+    "width_min": 158,
+    "width_median": 333,
+    "width_max": 6757,
+    "height_min": 110,
+    "height_median": 275,
+    "height_max": 4507,
+    "aspect_ratio_min": 0.56,
+    "aspect_ratio_median": 1.5,
+    "aspect_ratio_max": 3.1
+  },
+  "class_stats_main": {
+    "cloudy": {
+      "count": 300,
+      "brightness_mean": 0.4561,
+      "contrast_std": 0.1932,
+      "saturation_mean": 0.2022,
+      "dark_channel_mean": 0.4171
+    },
+    "foggy": {
+      "count": 300,
+      "brightness_mean": 0.4926,
+      "contrast_std": 0.2063,
+      "saturation_mean": 0.1737,
+      "dark_channel_mean": 0.453
+    },
+    "rainy": {
+      "count": 300,
+      "brightness_mean": 0.4481,
+      "contrast_std": 0.1909,
+      "saturation_mean": 0.1784,
+      "dark_channel_mean": 0.4106
+    },
+    "shine": {
+      "count": 250,
+      "brightness_mean": 0.5662,
+      "contrast_std": 0.2046,
+      "saturation_mean": 0.4556,
+      "dark_channel_mean": 0.4236
+    },
+    "sunrise": {
+      "count": 350,
+      "brightness_mean": 0.3777,
+      "contrast_std": 0.2099,
+      "saturation_mean": 0.6022,
+      "dark_channel_mean": 0.1955
+    }
+  },
+  "duplicates_summary": {
+    "total_pairs_le_4": 147,
+    "by_type": {
+      "phash_zero": 70,
+      "exact_file": 39,
+      "near_duplicate": 38
+    },
+    "cross_split_pairs": 2,
+    "cross_label_pairs": 0,
+    "exact_or_phash0_main": 108
+  }
+}

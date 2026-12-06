@@ -1,0 +1,19 @@
+{
+  "cv_paired_ttest_LogReg_vs_Cascade": {
+    "t_stat": 0.6236,
+    "p_value": 0.5667
+  },
+  "cv_wilcoxon_LogReg_vs_Cascade": {
+    "p_value": 0.625
+  },
+  "internal_test_mcnemar_LogReg_vs_Cascade": {
+    "a_only_correct": 2,
+    "b_only_correct": 6,
+    "p_value": 0.2891
+  },
+  "internal_test_mcnemar_LogReg_vs_Stacking": {
+    "a_only_correct": 2,
+    "b_only_correct": 6,
+    "p_value": 0.2891
+  }
+}

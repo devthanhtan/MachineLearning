@@ -1,0 +1,24 @@
+{
+  "quality_mode": "gaussian_s1",
+  "best_scaler": "yeo_johnson",
+  "best_reducer": "none",
+  "best_balance": "class_weight",
+  "extract_ms_per_img": 18.91,
+  "tn4_0_summary": {
+    "none": {
+      "stress_f1": 0.8917,
+      "normal_f1": 0.916,
+      "drop": 0.0242
+    },
+    "gaussian_s1": {
+      "stress_f1": 0.9009,
+      "normal_f1": 0.9016,
+      "drop": 0.0007
+    },
+    "jpeg75_blur": {
+      "stress_f1": 0.9007,
+      "normal_f1": 0.9093,
+      "drop": 0.0086
+    }
+  }
+}

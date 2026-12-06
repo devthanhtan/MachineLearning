@@ -1,0 +1,10 @@
+{
+  "resize_mode": "center_crop",
+  "image_size": 128,
+  "feature_combo": "F1+F2+F3+BoVW",
+  "use_bovw": true,
+  "spatial_layout": "Global+SkyGround",
+  "total_non_bovw_dims": 628,
+  "extract_ms_per_img": 18.89,
+  "winner_avg_probe_macro_f1": 0.9171
+}

@@ -1,0 +1,45 @@
+{
+  "original_main": 1500,
+  "dropped_cross_split_leak": 2,
+  "dropped_exact_or_phash0": 99,
+  "clean_main_total": 1399,
+  "near_duplicate_groups_protected": 28,
+  "dev_total": 1119,
+  "internal_test_total": 280,
+  "alien_test_total": 30,
+  "class_dist_clean_main": {
+    "cloudy": 267,
+    "foggy": 291,
+    "rainy": 279,
+    "shine": 228,
+    "sunrise": 334
+  },
+  "class_dist_dev": {
+    "cloudy": 213,
+    "foggy": 233,
+    "rainy": 223,
+    "shine": 183,
+    "sunrise": 267
+  },
+  "class_dist_internal_test": {
+    "cloudy": 54,
+    "foggy": 58,
+    "rainy": 56,
+    "shine": 45,
+    "sunrise": 67
+  },
+  "class_dist_alien_test": {
+    "cloudy": 4,
+    "foggy": 10,
+    "rainy": 6,
+    "shine": 3,
+    "sunrise": 7
+  },
+  "fold_sizes": {
+    "0": 224,
+    "1": 224,
+    "2": 223,
+    "3": 224,
+    "4": 224
+  }
+}
