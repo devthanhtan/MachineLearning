@@ -1,31 +1,37 @@
-# Multiclass Weather Classification (Pure Classical Machine Learning)
+# Mô Hình Dự Báo Thời Tiết (Thuần Học Máy Truyền Thống)
 
-Đồ án môn Học máy (Đề tài 08 — HUIT): **Phân loại Thời tiết Đa lớp** sử dụng **100% thuật toán Học máy truyền thống** (không dùng Deep Learning), tuân thủ quy trình thực nghiệm đối chứng công bằng trên bộ dữ liệu [Multiclass Weather Dataset (Kaggle)](https://www.kaggle.com/datasets/vijaygiitk/multiclass-weather-dataset).
+Đồ án kết thúc học phần Học máy (Đề tài 08 — HUIT): **Phân loại Thời tiết Đa lớp từ ảnh** sử dụng **100% thuật toán Học máy truyền thống** (không dùng Deep Learning), có đầy đủ quy trình thực nghiệm đối chứng công bằng trên bộ dữ liệu [Multiclass Weather Dataset (Kaggle)](https://www.kaggle.com/datasets/vijaygiitk/multiclass-weather-dataset).
 
-## Điểm nổi bật của quy trình
-- **Kiểm toán & làm sạch dữ liệu chống rò rỉ (GĐ 1–2):** Phát hiện và loại bỏ `101` ảnh trùng lặp (`99` trùng tuyệt đối/`pHash=0` + `2` ảnh rò rỉ trực tiếp sang `alien_test`), gom `28` cụm gần trùng bằng `StratifiedGroupKFold` (`1,119` Dev 5-Fold / `280` Internal Test / `30` External `alien_test`).
-- **Trích xuất đặc trưng vật lý đa góc nhìn (GĐ 3):** So sánh đối chứng `center_crop 128×128`, 4 nhóm đặc trưng (`F1 Màu HSV/Lab`, `F2 Khí quyển Dark Channel/Contrast/FFT`, `F3 Kết cấu LBP/GLCM/Gabor/HOG`, `F4b BoVW-ORB`) + phân vùng không gian `Sky/Ground` (`692` chiều).
-- **Khử đường tắt nguồn ảnh & chuẩn hóa (GĐ 4):** Phát hiện thiên lệch độ phân giải/nén JPEG giữa 2 nhóm lớp, áp dụng `gaussian_s1` giảm mức rớt điểm trên Anti-Shortcut Stress Test từ `+0.0242` xuống **`+0.0007`**, kết hợp `Yeo-Johnson PowerTransformer`.
-- **So sánh công bằng 8 thuật toán (6 họ) & 4 kiến trúc kết hợp theo tầng (GĐ 5–7):** Cùng ngân sách 15 vòng Optuna trên 5-Fold CV.
+## Cấu trúc dự án (Tách biệt hoàn toàn Code Train & Ứng dụng Demo)
 
-## Kết quả cuối cùng (Mô hình triển khai: `WeightedVoting_Top4`)
-| Tập đánh giá | Macro-F1 | Accuracy | Log-Loss | Brier Score |
-| :--- | :---: | :---: | :---: | :---: |
-| **Internal Test (280 ảnh)** | **0.9181** | **92.14%** | **0.2463** | **0.1241** |
-| **External `alien_test` (30 ảnh niêm phong)** | **0.8657** | **90.00% (27/30)** | 0.3185 | 0.1865 |
-
-- **Dung lượng pipeline đóng gói:** `3.40 MB` (`artifacts/weather_ml_pipeline.joblib`) · **Tốc độ CPU:** `~19 ms/ảnh`.
-- Chi tiết toàn bộ bảng so sánh và logic chọn/loại xem tại [`experiments/BENCHMARK_REPORT.md`](experiments/BENCHMARK_REPORT.md) và [`experiments/DECISION_LOG.md`](experiments/DECISION_LOG.md).
-
-## Chạy Web Demo (FastAPI)
-
-```powershell
-# 1. Tạo môi trường ảo và cài thư viện (Python 3.11)
-python -m venv .venv
-.venv\Scripts\pip install -r requirements.txt
-
-# 2. Khởi chạy Web Demo
-.venv\Scripts\python.exe -m uvicorn app.server:app --host 127.0.0.1 --port 8000
+```text
+DoAn/
+├── link_dataset.txt             # Link tải bộ dataset gốc trên Kaggle (không nộp dataset trực tiếp)
+├── 1_training_code/             # [CODE HUẤN LUYỆN & THỰC NGHIỆM]
+│   ├── README_TRAIN.md          # Hướng dẫn cài đặt & chạy lại 7 giai đoạn
+│   ├── requirements.txt
+│   ├── src/                     # 01_eda_and_clean.py → 07_final_eval_and_package.py + features.py
+│   ├── data_splits/             # File CSV chia 5-Fold & Test cố định chống rò rỉ
+│   └── experiments/             # BENCHMARK_REPORT.md, DECISION_LOG.md, CSV/JSON & biểu đồ
+└── 2_web_app/                   # [ỨNG DỤNG WEB DEMO ĐỘC LẬP]
+    ├── README_APP.md            # Hướng dẫn cài đặt & khởi chạy ứng dụng
+    ├── requirements.txt         # Thư viện gọn nhẹ cho Web App
+    ├── server.py                # FastAPI Backend
+    ├── features.py              # Thư viện trích đặc trưng đóng gói riêng
+    ├── static/                  # Giao diện tối giản (Hỗ trợ Light/Dark, Ctrl+V, Webcam, Batch CSV)
+    ├── artifacts/               # weather_ml_pipeline.joblib (0.89 MB — 200 đặc trưng) + dashboard_data.json
+    └── sample_images/           # 10 ảnh mẫu kiểm thử nhanh
 ```
 
-Mở trình duyệt tại `http://127.0.0.1:8000` (gồm 3 tab: **Nhận diện trực tiếp + giải thích đặc trưng**, **Phân loại hàng loạt + xuất CSV**, và **Bảng thực nghiệm**).
+## Kết quả nổi bật (Bản rút gọn `WeightedVoting_Compact200` — 200 đặc trưng chọn lọc)
+- **Giảm 71% số chiều đặc trưng** (`692 → 200` bằng `SelectKBest ANOVA`), dung lượng model đóng gói chỉ còn **`0.89 MB`**, chạy thuần CPU (`~20–40 ms/ảnh`).
+- **5-Fold CV (1,119 ảnh):** Macro-F1 = **`0.9185 ± 0.0089`** (độ ổn định cao nhất).
+- **Internal Test (280 ảnh):** Macro-F1 = **`0.9119`**, Accuracy = **`91.43%`**, Log-Loss = `0.2658`.
+- **External `alien_test` (30 ảnh niêm phong):** Macro-F1 = **`0.8408`**, Accuracy = **`86.67%` (26/30)**, Log-Loss = **`0.2534`** (tốt nhất trong các mô hình kết hợp).
+
+## Chạy nhanh Ứng dụng Demo
+```powershell
+cd 2_web_app
+..\.venv\Scripts\python.exe -m uvicorn server:app --host 127.0.0.1 --port 8000
+```
+Mở trình duyệt tại **http://127.0.0.1:8000**.

@@ -1,0 +1,8 @@
+Link bộ dữ liệu gốc (Kaggle — Multiclass Weather Dataset):
+https://www.kaggle.com/datasets/vijaygiitk/multiclass-weather-dataset
+
+Hướng dẫn tải khi cần chạy lại phần huấn luyện (1_training_code):
+1. Tải file nén từ link Kaggle trên và giải nén vào thư mục:
+   multiclass-weather-dataset/dataset/
+   (gồm các thư mục con: cloudy, foggy, rainy, shine, sunrise, alien_test và file test.csv)
+2. Phần ứng dụng minh họa (2_web_app) KHÔNG cần tải lại bộ dataset này vì đã đóng gói sẵn mô hình đã huấn luyện (artifacts/weather_ml_pipeline.joblib).

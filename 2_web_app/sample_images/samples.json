@@ -1,0 +1,64 @@
+{
+  "samples": [
+    {
+      "filename": "Cloud_1.png",
+      "url": "/samples/Cloud_1.png",
+      "true_label": "cloudy",
+      "true_label_vi": "Trời nhiều mây"
+    },
+    {
+      "filename": "Cloud_2.jpg",
+      "url": "/samples/Cloud_2.jpg",
+      "true_label": "cloudy",
+      "true_label_vi": "Trời nhiều mây"
+    },
+    {
+      "filename": "foggy_1.jpg",
+      "url": "/samples/foggy_1.jpg",
+      "true_label": "foggy",
+      "true_label_vi": "Có sương mù"
+    },
+    {
+      "filename": "foggy_2.jpg",
+      "url": "/samples/foggy_2.jpg",
+      "true_label": "foggy",
+      "true_label_vi": "Có sương mù"
+    },
+    {
+      "filename": "rain_1.jpg",
+      "url": "/samples/rain_1.jpg",
+      "true_label": "rainy",
+      "true_label_vi": "Trời mưa"
+    },
+    {
+      "filename": "rain_2.png",
+      "url": "/samples/rain_2.png",
+      "true_label": "rainy",
+      "true_label_vi": "Trời mưa"
+    },
+    {
+      "filename": "shine_1.jpg",
+      "url": "/samples/shine_1.jpg",
+      "true_label": "shine",
+      "true_label_vi": "Trời nắng đẹp"
+    },
+    {
+      "filename": "shine_2.jpg",
+      "url": "/samples/shine_2.jpg",
+      "true_label": "shine",
+      "true_label_vi": "Trời nắng đẹp"
+    },
+    {
+      "filename": "sunrise_1.jpg",
+      "url": "/samples/sunrise_1.jpg",
+      "true_label": "sunrise",
+      "true_label_vi": "Bình minh"
+    },
+    {
+      "filename": "sunrise_2.jpg",
+      "url": "/samples/sunrise_2.jpg",
+      "true_label": "sunrise",
+      "true_label_vi": "Bình minh"
+    }
+  ]
+}

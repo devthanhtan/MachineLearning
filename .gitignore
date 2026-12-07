@@ -4,18 +4,14 @@ __pycache__/
 *.py[cod]
 .cache/
 
-# Raw Kaggle training dataset (download from Kaggle to re-run Stages 1-7)
+# Raw Kaggle dataset (only link_dataset.txt is submitted per rubric)
 multiclass-weather-dataset.zip
-multiclass-weather-dataset/dataset/cloudy/
-multiclass-weather-dataset/dataset/foggy/
-multiclass-weather-dataset/dataset/rainy/
-multiclass-weather-dataset/dataset/shine/
-multiclass-weather-dataset/dataset/sunrise/
+multiclass-weather-dataset/
 
 # Large intermediate numpy caches
-experiments/cache_*.npz
-experiments/05_oof_predictions.npz
-experiments/06_oof_ensembles.npz
+1_training_code/experiments/cache_*.npz
+1_training_code/experiments/05_oof_predictions.npz
+1_training_code/experiments/06_oof_ensembles.npz
 
 # OS & editor files
 .DS_Store
